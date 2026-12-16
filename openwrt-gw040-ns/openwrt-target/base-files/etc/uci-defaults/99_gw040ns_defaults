@@ -1,0 +1,12 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+# First-boot defaults for VNPT iGate GW040-NS
+
+uci -q batch <<-'EOF'
+	set system.@system[0].hostname='GW040-NS'
+	set system.@system[0].zonename='Asia/Ho Chi Minh'
+	set system.@system[0].timezone='ICT-7'
+	commit system
+EOF
+
+exit 0
