@@ -1,0 +1,31 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Toggle physical LAN1 (eth0.1) between br-lan and WAN2 (DHCP client)
+
+case "$1" in
+  wan)
+    uci -q del_list network.@device[0].ports='eth0.1'
+    uci set network.wan2=interface
+    uci set network.wan2.device='eth0.1'
+    uci set network.wan2.proto='dhcp'
+    uci set network.wan2.metric='20'
+    uci -q add_list firewall.@zone[1].network='wan2'
+    uci commit network
+    uci commit firewall
+    /etc/init.d/network reload
+    echo "[+] eth0.1 switched to WAN2 (DHCP)"
+    ;;
+  lan)
+    uci -q delete network.wan2
+    uci -q del_list firewall.@zone[1].network='wan2'
+    uci -q add_list network.@device[0].ports='eth0.1'
+    uci commit network
+    uci commit firewall
+    /etc/init.d/network reload
+    echo "[+] eth0.1 restored to br-lan"
+    ;;
+  *)
+    echo "Usage: $0 {wan|lan}"
+    exit 1
+    ;;
+esac

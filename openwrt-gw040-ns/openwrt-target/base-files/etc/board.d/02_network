@@ -1,0 +1,22 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+. /lib/functions/uci-defaults.sh
+. /lib/functions/system.sh
+
+board_config_update
+
+board=$(board_name)
+
+case "$board" in
+vnpt,gw040-ns)
+	ucidef_set_interface_lan "eth0.1 eth0.2 eth0.3 eth0.4"
+	# Extract base MAC from U-Boot kernel cmdline (ethaddr=xx:xx:xx:xx:xx:xx)
+	lan_mac=$(sed -n 's/.*ethaddr=\([0-9a-fA-F:]*\).*/\1/p' /proc/cmdline)
+	[ -n "$lan_mac" ] && ucidef_set_interface_macaddr "lan" "$lan_mac"
+	;;
+esac
+
+board_config_flush
+
+exit 0

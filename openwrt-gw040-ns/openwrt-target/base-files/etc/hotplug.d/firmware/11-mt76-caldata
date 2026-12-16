@@ -1,0 +1,30 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+[ -e /lib/firmware/$FIRMWARE ] && exit 0
+
+. /lib/functions.sh
+. /lib/functions/caldata.sh
+. /lib/functions/system.sh
+
+board=$(board_name)
+
+case "$FIRMWARE" in
+"mediatek/mt7916_eeprom.bin")
+	case "$board" in
+	vnpt,gw040-ns)
+		# MT7916 DBDC EEPROM verified at offset 0x4c000 (311296) in mtd11 (reservearea)
+		caldata_extract "reservearea" 0x4c000 0x1000
+		# Patch placeholder 00:0c:43:26:60:00 with real U-Boot MAC from /proc/cmdline
+		base_mac=$(sed -n 's/.*ethaddr=\([0-9a-fA-F:]*\).*/\1/p' /proc/cmdline)
+		if [ -n "$base_mac" ]; then
+			wifi_mac=$(macaddr_add "$base_mac" 1)
+			caldata_patch_mac "$wifi_mac" 0x04
+		fi
+		;;
+	esac
+	;;
+*)
+	exit 1
+	;;
+esac

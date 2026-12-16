@@ -1,0 +1,134 @@
+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+/dts-v1/;
+
+/* Bootloader installs ATF here */
+/memreserve/ 0x80000000 0x200000;
+
+#include "en7523.dtsi"
+#include <dt-bindings/input/input.h>
+
+/ {
+	model = "VNPT iGate GW040-NS";
+	compatible = "vnpt,gw040-ns", "airoha,en7523";
+
+	aliases {
+		serial0 = &uart1;
+		led-boot = &led_power;
+		led-failsafe = &led_power;
+		led-running = &led_power;
+		led-upgrade = &led_power;
+	};
+
+	chosen {
+		bootargs = "console=ttyS0,115200n8 earlycon";
+		stdout-path = "serial0:115200n8";
+		linux,usable-memory-range = <0x80200000 0x1fe00000>;
+	};
+
+	memory@80000000 {
+		device_type = "memory";
+		reg = <0x80000000 0x20000000>; /* 512 MB DDR3 */
+	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		led_power: power {
+			label = "green:power";
+			gpios = <&gpio0 27 GPIO_ACTIVE_LOW>; /* cmdline: power_gpio=1B1B (27) */
+			default-state = "on";
+		};
+
+		led_internet: internet {
+			label = "green:internet";
+			gpios = <&gpio0 1 GPIO_ACTIVE_LOW>;  /* led.conf #33, cmdline: internet_gpio=01 */
+		};
+
+		led_los: los {
+			label = "red:los";
+			gpios = <&gpio0 3 GPIO_ACTIVE_LOW>;  /* led.conf #66 */
+		};
+
+		led_pon: pon {
+			label = "green:pon";
+			gpios = <&gpio0 10 GPIO_ACTIVE_LOW>; /* led.conf #64, cmdline: dsl_gpio=0a */
+		};
+
+		led_lan: lan {
+			label = "green:lan";
+			gpios = <&gpio0 12 GPIO_ACTIVE_LOW>; /* cmdline: ether_gpio=0c (12) */
+		};
+	};
+
+	keys {
+		compatible = "gpio-keys";
+
+		reset {
+			label = "reset";
+			gpios = <&gpio0 0 GPIO_ACTIVE_LOW>;  /* led.conf #56 */
+			linux,code = <KEY_RESTART>;
+		};
+
+		wps {
+			label = "wps";
+			gpios = <&gpio0 9 GPIO_ACTIVE_LOW>;  /* led.conf #58 */
+			linux,code = <KEY_WPS_BUTTON>;
+		};
+	};
+};
+
+&gpio0 {
+	status = "okay";
+};
+
+&gpio1 {
+	status = "okay";
+
+	gpon-tx-disable {
+		gpio-hog;
+		gpios = <6 GPIO_ACTIVE_HIGH>; /* GPIO 38 = gpio1[6]: LED_PHY_TX_POWER_DISABLE */
+		output-high;
+		line-name = "gpon-tx-disable";
+	};
+};
+
+&pcie0 {
+	status = "okay";
+
+	mt7916@0,0 {
+		compatible = "mediatek,mt76";
+		reg = <0x0000 0 0 0 0>;
+		mediatek,mtd-eeprom = <&reservearea 0x4c000>;
+	};
+};
+
+&nand {
+	partitions {
+		compatible = "fixed-partitions";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		partition@0 {
+			label = "bootloader";
+			reg = <0x00000000 0x00080000>;
+			read-only;
+		};
+
+		partition@80000 {
+			label = "romfile";
+			reg = <0x00080000 0x00040000>;
+			read-only;
+		};
+
+		partition@c0000 {
+			label = "firmware";
+			reg = <0x000c0000 0x07d00000>;
+		};
+
+		reservearea: partition@7dc0000 {
+			label = "reservearea";
+			reg = <0x07dc0000 0x00240000>;
+			read-only;
+		};
+	};
+};
