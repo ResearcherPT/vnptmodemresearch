@@ -23,6 +23,7 @@
 * [`flashdump/*`](https://github.com/ResearcherPT/vnptmodemresearch/tree/master/flashdump) NAND dump của firmware model GW-020H (sắp tới sẽ cập nhật thêm -XS, -NS)
 * [`openwrt-initramfs-en751221/*`](https://github.com/ResearcherPT/vnptmodemresearch/tree/master/openwrt-initramfs-en751221) dùng để debrick nếu vọc vạch cháy firmware
 * [`openwrt-xsw-050ns/*`](https://github.com/ResearcherPT/vnptmodemresearch/tree/master/openwrt-xsw-050ns) OpenWRT cho XSW050-NS (cảm ơn [@longnt2007](https://github.com/longnt2007) với đóng góp của bạn :3)
+* [`openwrt-gw040-ns/*`](https://github.com/ResearcherPT/vnptmodemresearch/tree/master/openwrt-gw040-ns) Tài liệu phần cứng, dual-slot NAND/`HDR2`, GPON/OMCI `v1.2.0` & nghiên cứu mở cho GW040-NS V1 (kế thừa [#25](https://github.com/ResearcherPT/vnptmodemresearch/pull/25) của [@Ming2k8-Coder](https://github.com/Ming2k8-Coder), đóng góp bởi [@gianguyen14](https://github.com/gianguyen14) — [repo đầy đủ](https://github.com/gianguyen14/gw040ns-openwrt))
 * [`tools/*`](https://github.com/ResearcherPT/vnptmodemresearch/tree/master/tools) các tool để decrypt và encrypt romfile.cfg
 * Sắp tới sẽ cập nhật tool encrypt, decrypt cho dòng -XS (050)
 * [`decrypted-cfgfile-xs/*`](https://github.com/ResearcherPT/vnptmodemresearch/tree/master/decrypted-cfgfile-xs) các mẫu file romfile.cfg của model đã decrypt
