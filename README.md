@@ -354,6 +354,7 @@ Bạn có thể bypass bằng cách đặt tên giống như ở list 1, hoặc 
 ## Đóng góp:
 - Xin cảm ơn 2 bạn [@BussyBakks](https://github.com/BussyBakks) và [@AppleSang](https://github.com/AppleSang) đã giúp em nghiên cứu thêm về key cho romfile.cfg dòng modem NS và cài các ứng dụng
 - Xin cảm ơn [@longnt2007](https://github.com/longnt2007) đã port OpenWRT lên XSW050-NS
+- Big thanks to [@Ming2k8-Coder] và [@gianguyen14] cho GPON hoàn chỉnh trên OpenWRT
 
 
 <p align="center">Made with ❤️ by Expl01tHunt3r</p>
