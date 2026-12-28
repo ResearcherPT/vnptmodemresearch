@@ -34,7 +34,7 @@
 	* Firmware đã dump đc từ boa của GW040-H
 	* squashfs-root(đã giải mã) tại [đây](https://github.com/ResearcherPT/vnptmodemresearch/releases)
  *  [`Integrations/*`](https://github.com/ResearcherPT/vnptmodemresearch/tree/master/Integrations) Hướng dẫn và tài nguyên, lệnh cài các phần mềm bổ sung, patch,...
-* [`doc/gw020-telnet-root-guide.md`](doc/gw020-telnet-root-guide.md), [`exploit/*`](exploit) — **GW020 (non-H, Broadcom BCM6848)**: chuỗi root qua TR-069 → `cmsCli` → `sh`, telnet root sau reboot.
+* [`doc/gw020-telnet-root-guide.md`](doc/gw020-telnet-root-guide.md), [`tools/gw020_cwmp_acs.py`](tools/gw020_cwmp_acs.py), [`tools/gw020_telnet_run.py`](tools/gw020_telnet_run.py) — **GW020 (non-H, Broadcom BCM6848)**: root qua TR-069 → `cmsCli` → `sh`, telnet root sau reboot.
 ---
 ## 3: <ins>Shell và những người bạn (TTY, SSH, ...)</ins>
 * Mục này sẽ hướng dẫn mở shell (console) của router, nếu đã có thì bỏ qua, còn chưa thì tiếp~~
