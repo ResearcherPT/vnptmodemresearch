@@ -115,8 +115,8 @@ printf '%s' "$NEW_PASS" | sha1sum
 - For steps 4 and 5 only: a CH340/CH341 USB-serial adapter wired to the modem
   UART, and `pyserial` (`pip install pyserial`) if you use the Python example.
 - Repo files used below:
-  - `exploit/gw020_cwmp_acs.py`: fake ACS server.
-  - `exploit/gw020_telnet_run.py`: helper that logs in over Telnet and runs a command.
+  - `tools/gw020_cwmp_acs.py`: fake ACS server.
+  - `tools/gw020_telnet_run.py`: helper that logs in over Telnet and runs a command.
 
 ---
 
@@ -209,7 +209,7 @@ seconds, or on its retry schedule.
 
 ## 6. Step 3: Set the AdminTelnetPasswordHash field with the fake ACS
 
-`exploit/gw020_cwmp_acs.py` is an HTTP server that speaks the CWMP (SOAP)
+`tools/gw020_cwmp_acs.py` is an HTTP server that speaks the CWMP (SOAP)
 protocol the modem expects. On the first `Inform` it sends `SetParameterValues`:
 
 ```
@@ -223,7 +223,7 @@ computes it from its argument.
 Run it (it listens on `0.0.0.0:8080`):
 
 ```sh
-python3 exploit/gw020_cwmp_acs.py "$NEW_PASS"
+python3 tools/gw020_cwmp_acs.py "$NEW_PASS"
 ```
 
 Expected output:
@@ -410,7 +410,7 @@ telnet 192.168.1.1
 Or with the helper:
 
 ```sh
-GW020_PASS="$NEW_PASS" python3 exploit/gw020_telnet_run.py 'cat /proc/self/status | grep Uid'
+GW020_PASS="$NEW_PASS" python3 tools/gw020_telnet_run.py 'cat /proc/self/status | grep Uid'
 # Uid:    0       0       0       0
 ```
 
@@ -450,7 +450,7 @@ sync
 ```
 
 - Set the console password back with the fake ACS: run
-  `python3 exploit/gw020_cwmp_acs.py 'the_old_password'`.
+  `python3 tools/gw020_cwmp_acs.py 'the_old_password'`.
 - Restore the ACS URL: send the `tr69confg.cgi` request again with
   `tr69cAcsURL` set to the original ISP URL (or turn the modem off and use
   `restoredefault`).
@@ -461,10 +461,10 @@ sync
 
 ## 12. Technical reference
 
-- `exploit/gw020_cwmp_acs.py`: fake CWMP ACS. Sets
+- `tools/gw020_cwmp_acs.py`: fake CWMP ACS. Sets
   `InternetGatewayDevice.X_BROADCOM_COM_LoginCfg.AdminTelnetPasswordHash` to
   `sha1_hex(password)` on the first Inform. See the file header.
-- `exploit/gw020_telnet_run.py`: connects to port 23, logs in as `admin`,
+- `tools/gw020_telnet_run.py`: connects to port 23, logs in as `admin`,
   enters `sh`, runs a command and prints the output.
 
 Reverse-engineering quick reference (live UBIFS rootfs, build G2.16A.07RTMP2):
